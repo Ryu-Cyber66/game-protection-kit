@@ -5,9 +5,12 @@ het Steam-equivalent van hetzelfde idee: controleer dat je game onder de
 **officiële Steam App ID** draait en dat de speler hem **bezit**, en meld
 afwijkingen aan dezelfde report-server (`../server/`).
 
-`SteamBeacon.cs` is een voorbeeld voor **Unity + Steamworks.NET**. Voor Unreal of
-een eigen engine gebruik je dezelfde Steamworks-calls in C++ (de Steamworks SDK
-is taalonafhankelijk).
+Twee voorbeelden, zelfde patroon en zelfde report-formaat:
+- `SteamBeacon.cs` — **Unity + Steamworks.NET**
+- `SteamBeacon.cpp` — **Unreal/C++ + Steamworks SDK** (Unreal HTTP-module)
+
+De Steamworks SDK is taalonafhankelijk; voor een eigen engine gebruik je
+dezelfde calls (`GetAppID`, `BIsSubscribedApp`).
 
 ## Gebruik (Unity + Steamworks.NET)
 

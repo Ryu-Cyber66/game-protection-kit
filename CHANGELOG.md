@@ -8,10 +8,14 @@ Eerste release van game-protection-kit.
 
 ### Features
 - `roblox/beacon.lua` — GameId-beacon die kopieën detecteert en meldt; met
-  asset-watermerk-uitleg en ToS-grenzen.
+  asset-watermerk-uitleg en ToS-grenzen. Fail-safe wanneer niet geconfigureerd
+  (harde fout in Studio, uitgeschakeld in een live game).
+- `steam/SteamBeacon.cs` + `steam/SteamBeacon.cpp` — Steam build-/eigendomscheck
+  (App ID + `BIsSubscribedApp`) voor Unity en Unreal, meldt naar dezelfde server.
 - `server/server.mjs` — zero-dependency report-collector (`/clone-report`,
   `/clones`) en basis voor autoritatieve game-logica.
-- `docs/ANTI_CLONING.md` + `docs/DMCA_TEMPLATE.md` — juridische aanpak.
+- `docs/ANTI_CLONING.md`, `docs/DMCA_TEMPLATE.md`, `docs/STEAM.md` — juridische
+  aanpak en Steam-overzicht.
 
 ### Opmerkingen
 - Detectie + eigendomsbewijs → takedown. Je kunt een kloon niet zelf verbannen;

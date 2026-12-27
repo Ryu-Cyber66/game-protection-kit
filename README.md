@@ -1,48 +1,61 @@
 # game-protection-kit
 
-Een gerichte toolkit om game-cloning te **detecteren, bewijzen en melden** —
-cross-platform. Het is bewust lean: geen beloftes van onbreekbare bescherming,
-wel de dingen die echt standhouden.
+> Detecteer, bewijs en meld game-cloning — cross-platform, eerlijk over wat wel
+> en niet kan.
 
-> Voor **client-side obfuscatie** van JS/TS-games, zie de aparte tool
-> [ai-tarpit](https://github.com/Ryu-Cyber66/ai-tarpit). Deze kit is de laag
-> eromheen: server, detectie en juridisch.
+Een praktische toolkit voor indie-ontwikkelaars die hun game willen beschermen
+tegen klonen en diefstal. De kit belooft geen onbreekbare beveiliging; hij
+levert de onderdelen die in de praktijk standhouden: **client-side detectie**,
+een **engine-agnostische server** en een **juridisch draaiboek** (DMCA).
 
-## Wat zit erin
+Companion van **[ai-tarpit](https://github.com/Ryu-Cyber66/ai-tarpit)** — die
+tool verzorgt de client-side obfuscatie van JS/TS-games; deze kit is de laag
+eromheen.
 
-| Map | Wat | Platform |
+## Inhoud
+
+| Map | Beschrijving | Platform |
 |---|---|---|
-| `roblox/` | Clone-beacon (GameId-check + melding) + asset-watermerk-uitleg | Roblox / Luau |
-| `steam/` | App ID + eigendomscheck die naar dezelfde server meldt | Steam (Unity/Unreal) |
-| `server/` | Zero-dep report-collector + basis voor autoritatieve logica | engine-agnostisch |
-| `docs/` | Anti-cloning playbook, DMCA-sjabloon, Steam-uitleg | alle |
+| `roblox/` | Clone-beacon (GameId-check + melding) en asset-watermerk-gids | Roblox / Luau |
+| `steam/` | Build-/eigendomscheck (Steam App ID) die naar de server meldt | Steam — Unity (`.cs`) en Unreal (`.cpp`) |
+| `server/` | Zero-dependency report-collector + basis voor autoritatieve logica | engine-agnostisch |
+| `docs/` | Anti-cloning-draaiboek, DMCA-sjabloon, Steam-overzicht | alle |
 
-## Wat werkt waartegen (eerlijk)
+## Wat werkt waartegen
 
 | Dreiging | Aanpak in deze kit |
 |---|---|
 | Code lezen / cheaten | autoritatieve server (`server/`) + obfuscatie (ai-tarpit) |
-| Gestolen/gekloonde place | detectie-beacon (`roblox/`) → DMCA |
+| Gestolen/gekloonde build of place | detectie-beacon (`roblox/`, `steam/`) → DMCA |
 | Geripte assets | asset-ID-watermerk → DMCA |
 | Concept-/naam-clone | juridisch: copyright, merk, DMCA (`docs/`) |
 
-De rode draad: **detectie + eigendomsbewijs → snelle, betrouwbare takedown.** Je
-kunt een kloon niet zelf "verbannen" — alleen het platform doet dat, na jouw
-melding. Deze kit maakt die melding snel en waterdicht.
+**Kernprincipe:** je kunt een kloon niet zelf verbannen — alleen het platform
+doet dat, na jouw melding. Deze kit maakt die melding **snel en waterdicht**
+(automatische detectie + eigendomsbewijs). Client-side checks en platform-DRM
+zijn een drempel, geen slot; de bescherming die standhoudt is serverside-logica.
 
 ## Snel starten
 
 ```bash
-# report-collector draaien
+# 1. Report-collector draaien (Node 18+, geen dependencies)
 node server/server.mjs
 
-# Roblox: zet roblox/beacon.lua in ServerScriptService, vul GameId + reportUrl in
+# 2a. Roblox: zet roblox/beacon.lua in ServerScriptService, vul GameId + reportUrl in
+# 2b. Steam:  gebruik steam/SteamBeacon.cs (Unity) of steam/SteamBeacon.cpp (Unreal)
 ```
+
+Elke beacon vereist dat je je eigen id (GameId / Steam App ID) en report-URL
+invult. Niet ingevuld = fail-safe: in de editor een duidelijke fout, in een live
+build uitgeschakeld (je echte game wordt nooit geblokkeerd).
 
 ## Grenzen (belangrijk)
 
 Blijf binnen de regels van elk platform. Detecteren, melden en je eigen code
-uitschakelen in een kopie mag. Spelers griefen, backdoors of sabotage mag niet —
-dat keert zich tegen jou.
+uitschakelen in een kopie mag. Spelers hinderen, backdoors of sabotage mag niet —
+dat keert zich tegen je.
 
-Zie `docs/PROTECTION`-achtige uitleg en de per-map README's voor details.
+## Licentie
+
+MIT — zie [LICENSE](LICENSE). Zie ook [SECURITY.md](SECURITY.md) en
+[CHANGELOG.md](CHANGELOG.md).

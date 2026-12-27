@@ -13,8 +13,9 @@ wel de dingen die echt standhouden.
 | Map | Wat | Platform |
 |---|---|---|
 | `roblox/` | Clone-beacon (GameId-check + melding) + asset-watermerk-uitleg | Roblox / Luau |
+| `steam/` | App ID + eigendomscheck die naar dezelfde server meldt | Steam (Unity/Unreal) |
 | `server/` | Zero-dep report-collector + basis voor autoritatieve logica | engine-agnostisch |
-| `docs/` | Anti-cloning playbook + kant-en-klaar DMCA-sjabloon | alle |
+| `docs/` | Anti-cloning playbook, DMCA-sjabloon, Steam-uitleg | alle |
 
 ## Wat werkt waartegen (eerlijk)
 

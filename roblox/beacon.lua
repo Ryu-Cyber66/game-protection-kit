@@ -9,23 +9,34 @@
 -- HttpService gebruiken). Zet HttpService > "Allow HTTP Requests" aan in Game
 -- Settings.
 --
+-- ⚠️ VERPLICHT INVULLEN voor gebruik: officialGameId én reportUrl. Zolang die
+-- niet zijn ingevuld, doet de beacon NIETS (fail-safe) behalve een waarschuwing
+-- loggen — zo kan een vergeten configuratie nooit je eigen game uitschakelen.
+--
 -- BINNEN ROBLOX' TOS: dit detecteert, meldt en schakelt je eigen code uit in een
--- vreemde place. Het griefen van spelers, backdoors of sabotage is NIET
--- toegestaan en keert zich tegen je. De "ban" komt van Roblox na jouw melding.
+-- vreemde place. Spelers griefen, backdoors of sabotage is NIET toegestaan en
+-- keert zich tegen je. De "ban" komt van Roblox na jouw melding.
 
 local HttpService = game:GetService("HttpService")
 
 local CONFIG = {
-	officialGameId = 0,                       -- << vul je echte game.GameId in
-	reportUrl = "https://JOUWSERVER.dev/clone-report", -- << jouw endpoint
-	disableInForeignPlace = true,             -- je eigen logica niet starten in een kopie
+	officialGameId = 0,   -- << VERPLICHT: jouw echte game.GameId (0 = niet ingevuld)
+	reportUrl = "",       -- << VERPLICHT om te melden: jouw endpoint ("" = niet melden)
+	disableInForeignPlace = true, -- je eigen logica niet starten in een kopie
 }
+
+local function isConfigured(): boolean
+	return CONFIG.officialGameId ~= 0
+end
 
 local function isOfficial(): boolean
 	return game.GameId == CONFIG.officialGameId
 end
 
 local function reportClone()
+	if CONFIG.reportUrl == "" then
+		return -- geen endpoint ingesteld: niets te melden
+	end
 	-- pcall: een mislukte melding mag je game nooit laten crashen.
 	pcall(function()
 		HttpService:PostAsync(
@@ -36,6 +47,7 @@ local function reportClone()
 				creatorId = game.CreatorId,
 				creatorType = tostring(game.CreatorType),
 				placeVersion = game.PlaceVersion,
+				source = "roblox",
 				at = os.time(),
 			}),
 			Enum.HttpContentType.ApplicationJson
@@ -43,12 +55,20 @@ local function reportClone()
 	end)
 end
 
--- Publieke hook: roep dit aan vanuit je game-bootstrap. Geeft true terug als de
--- place officieel is (start je game), false als het een kopie is.
+-- Publieke hook: roep dit aan vanuit je game-bootstrap. Geeft true terug als je
+-- game mag starten, false alleen in een bevestigde kopie.
 local function verifyPlace(): boolean
+	if not isConfigured() then
+		-- Fail-safe: zonder config NOOIT de echte game uitschakelen of melden.
+		warn("[clone-beacon] officialGameId niet ingevuld — beacon is uitgeschakeld. Vul CONFIG in om klonen te detecteren.")
+		return true
+	end
+
 	if isOfficial() then
 		return true
 	end
+
+	-- Bevestigde kopie.
 	reportClone()
 	if CONFIG.disableInForeignPlace then
 		warn("[clone-beacon] Niet-officiele place gedetecteerd; eigen logica niet gestart.")
@@ -60,4 +80,5 @@ end
 return {
 	verifyPlace = verifyPlace,
 	isOfficial = isOfficial,
+	isConfigured = isConfigured,
 }

@@ -13,8 +13,18 @@ Gebruik:
 1. Zet `beacon.lua` als een **Script in `ServerScriptService`** (alleen
    server-scripts mogen `HttpService` gebruiken).
 2. Game Settings → Security → **Allow HTTP Requests** aan.
-3. Vul `officialGameId` en `reportUrl` in.
+3. **Verplicht invullen in `CONFIG`:** `officialGameId` (jouw echte
+   `game.GameId`) en `reportUrl` (jouw endpoint).
 4. Roep in je bootstrap `verifyPlace()` aan en start je game alleen bij `true`.
+
+> **Fail-safe:** zolang `officialGameId` op `0` staat (niet ingevuld), is de
+> beacon **uitgeschakeld** — hij logt alleen een waarschuwing en geeft `true`
+> terug. Zo kan een vergeten configuratie nooit je eigen game uitschakelen of
+> een lege URL spammen. Staat `reportUrl` leeg, dan detecteert hij nog wel maar
+> meldt hij niet.
+
+Je eigen `game.GameId` vind je in Studio (View → Properties op de game) of in de
+URL van je game-pagina.
 
 Kopieert iemand je hele place (place-theft), dan reist de beacon mee en krijg jij
 automatisch de PlaceId van de kloon binnen (zie `../server/`).

@@ -18,6 +18,7 @@
 -- keert zich tegen je. De "ban" komt van Roblox na jouw melding.
 
 local HttpService = game:GetService("HttpService")
+local RunService = game:GetService("RunService")
 
 local CONFIG = {
 	officialGameId = 0,   -- << VERPLICHT: jouw echte game.GameId (0 = niet ingevuld)
@@ -59,8 +60,13 @@ end
 -- game mag starten, false alleen in een bevestigde kopie.
 local function verifyPlace(): boolean
 	if not isConfigured() then
-		-- Fail-safe: zonder config NOOIT de echte game uitschakelen of melden.
-		warn("[clone-beacon] officialGameId niet ingevuld — beacon is uitgeschakeld. Vul CONFIG in om klonen te detecteren.")
+		local msg = "[clone-beacon] CONFIG.officialGameId is niet ingevuld. Vul je GameId (en reportUrl) in."
+		if RunService:IsStudio() then
+			-- In Studio: hard stoppen, zodat je dit tijdens het testen NIET mist.
+			error(msg, 0)
+		end
+		-- Live: fail-safe — NOOIT de echte game uitschakelen of een lege URL spammen.
+		warn(msg .. " Beacon uitgeschakeld (fail-safe).")
 		return true
 	end
 

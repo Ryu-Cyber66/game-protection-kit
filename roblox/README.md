@@ -17,11 +17,12 @@ Gebruik:
    `game.GameId`) en `reportUrl` (jouw endpoint).
 4. Roep in je bootstrap `verifyPlace()` aan en start je game alleen bij `true`.
 
-> **Fail-safe:** zolang `officialGameId` op `0` staat (niet ingevuld), is de
-> beacon **uitgeschakeld** — hij logt alleen een waarschuwing en geeft `true`
-> terug. Zo kan een vergeten configuratie nooit je eigen game uitschakelen of
-> een lege URL spammen. Staat `reportUrl` leeg, dan detecteert hij nog wel maar
-> meldt hij niet.
+> **Je moet dit zelf invullen.** In **Studio** stopt de beacon hard met een
+> foutmelding als `officialGameId` leeg is — zo mis je het niet tijdens het
+> testen. In een **live game** is hij fail-safe: niet ingevuld = uitgeschakeld
+> (alleen een waarschuwing, game draait gewoon door), zodat een vergeten
+> configuratie nooit je eigen game als kloon aanziet of een lege URL spamt.
+> Staat alleen `reportUrl` leeg, dan detecteert hij nog wel maar meldt hij niet.
 
 Je eigen `game.GameId` vind je in Studio (View → Properties op de game) of in de
 URL van je game-pagina.

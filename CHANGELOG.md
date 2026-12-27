@@ -2,9 +2,9 @@
 
 Dit project volgt [Semantic Versioning](https://semver.org/lang/nl/).
 
-## [0.1.0] — 2026-12-27
+## [1.0.0] — 2026-12-27
 
-Eerste release van game-protection-kit.
+Eerste stabiele release van game-protection-kit.
 
 ### Features
 - `roblox/beacon.lua` — GameId-beacon die kopieën detecteert en meldt; met

@@ -42,6 +42,10 @@ const server = createServer((req, res) => {
         gameId: msg.gameId ?? null,
         creatorId: msg.creatorId ?? null,
         source: msg.source ?? "unknown",
+        // Steam (Unity/Unreal) and Godot beacons send these instead of placeId/gameId.
+        runningAppId: msg.runningAppId ?? null,
+        officialAppId: msg.officialAppId ?? null,
+        owns: typeof msg.owns === "boolean" ? msg.owns : null,
         receivedAt: new Date().toISOString(),
         ip: req.socket.remoteAddress,
       };

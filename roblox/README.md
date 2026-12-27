@@ -10,12 +10,21 @@ in jouw officiële game draait; zo niet, dan is het een kopie en meldt hij de
 `PlaceId` aan jouw server.
 
 Gebruik:
-1. Zet `beacon.lua` als een **Script in `ServerScriptService`** (alleen
-   server-scripts mogen `HttpService` gebruiken).
+1. Zet `beacon.lua` als een **ModuleScript met de naam `CloneBeacon` in
+   `ServerScriptService`** (alleen de server mag `HttpService` gebruiken). Een
+   ModuleScript doet zelf niets: stap 4 roept hem aan.
 2. Game Settings → Security → **Allow HTTP Requests** aan.
 3. **Verplicht invullen in `CONFIG`:** `officialGameId` (jouw echte
    `game.GameId`) en `reportUrl` (jouw endpoint).
-4. Roep in je bootstrap `verifyPlace()` aan en start je game alleen bij `true`.
+4. Roep in je eigen server-`Script` `verifyPlace()` aan en start je game alleen
+   bij `true`:
+
+   ```lua
+   local beacon = require(game.ServerScriptService.CloneBeacon)
+   if beacon.verifyPlace() then
+       -- start hier je game
+   end
+   ```
 
 > **Je moet dit zelf invullen.** In **Studio** stopt de beacon hard met een
 > foutmelding als `officialGameId` leeg is — zo mis je het niet tijdens het

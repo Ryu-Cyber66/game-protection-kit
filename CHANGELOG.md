@@ -12,6 +12,7 @@ Eerste release van game-protection-kit.
   (harde fout in Studio, uitgeschakeld in een live game).
 - `steam/SteamBeacon.cs` + `steam/SteamBeacon.cpp` — Steam build-/eigendomscheck
   (App ID + `BIsSubscribedApp`) voor Unity en Unreal, meldt naar dezelfde server.
+- `godot/clone_beacon.gd` — Godot 4-beacon (Steam App ID via GodotSteam).
 - `server/server.mjs` — zero-dependency report-collector (`/clone-report`,
   `/clones`) en basis voor autoritatieve game-logica.
 - `docs/ANTI_CLONING.md`, `docs/DMCA_TEMPLATE.md`, `docs/STEAM.md` — juridische

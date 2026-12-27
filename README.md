@@ -18,6 +18,7 @@ eromheen.
 |---|---|---|
 | `roblox/` | Clone-beacon (GameId-check + melding) en asset-watermerk-gids | Roblox / Luau |
 | `steam/` | Build-/eigendomscheck (Steam App ID) die naar de server meldt | Steam — Unity (`.cs`) en Unreal (`.cpp`) |
+| `godot/` | Clone-beacon (Steam App ID via GodotSteam) | Godot 4 / GDScript |
 | `server/` | Zero-dependency report-collector + basis voor autoritatieve logica | engine-agnostisch |
 | `docs/` | Anti-cloning-draaiboek, DMCA-sjabloon, Steam-overzicht | alle |
 

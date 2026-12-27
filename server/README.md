@@ -16,7 +16,7 @@ curl -s localhost:8788/clones
 
 ## Endpoints
 
-- `POST /clone-report` — ontvangt `{ placeId, gameId, creatorId, source }` en logt
+- `POST /clone-report` — ontvangt `{ placeId, gameId, creatorId, source }` (Roblox) of `{ runningAppId, officialAppId, owns, source }` (Steam en Godot) en logt
   de melding (met tijd + IP).
 - `GET /clones` — lijst van gedetecteerde klonen.
 

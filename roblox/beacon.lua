@@ -5,9 +5,15 @@
 -- of gestolen kopie), dat melden aan je eigen server, en optioneel je eigen
 -- functionaliteit daar niet starten.
 --
--- Plaats dit als een Script in ServerScriptService (alleen server-scripts mogen
--- HttpService gebruiken). Zet HttpService > "Allow HTTP Requests" aan in Game
--- Settings.
+-- Plaats dit als een ModuleScript "CloneBeacon" in ServerScriptService (alleen
+-- de server mag HttpService gebruiken) en roep verifyPlace() aan vanuit je eigen
+-- server-Script; een ModuleScript doet zelf niets. Zet HttpService > "Allow HTTP
+-- Requests" aan in Game Settings. Voorbeeld van dat Script:
+--
+--   local beacon = require(game.ServerScriptService.CloneBeacon)
+--   if beacon.verifyPlace() then
+--       -- start hier je game
+--   end
 --
 -- ⚠️ VERPLICHT INVULLEN voor gebruik: officialGameId én reportUrl. Zolang die
 -- niet zijn ingevuld, doet de beacon NIETS (fail-safe) behalve een waarschuwing

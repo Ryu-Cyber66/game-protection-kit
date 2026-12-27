@@ -42,7 +42,8 @@ zijn een drempel, geen slot; de bescherming die standhoudt is serverside-logica.
 # 1. Report-collector draaien (Node 18+, geen dependencies)
 node server/server.mjs
 
-# 2a. Roblox: zet roblox/beacon.lua in ServerScriptService, vul GameId + reportUrl in
+# 2a. Roblox: zet roblox/beacon.lua als ModuleScript in ServerScriptService, vul GameId + reportUrl in,
+#     en roep verifyPlace() aan vanuit je eigen server-Script (zie roblox/README.md)
 # 2b. Steam:  gebruik steam/SteamBeacon.cs (Unity) of steam/SteamBeacon.cpp (Unreal)
 ```
 

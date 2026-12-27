@@ -2,6 +2,14 @@
 
 Dit project volgt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [1.0.1] — 2026-12-27
+
+### Fixes
+- `roblox/` — de beacon is een ModuleScript: de uitleg zei "Script", maar dan
+  deed hij niets. README en commentaar tonen nu hoe je `verifyPlace()` aanroept.
+- `server/server.mjs` — bewaart nu ook `runningAppId`, `officialAppId` en `owns`
+  uit de Steam- en Godot-beacons; die gingen eerst verloren.
+
 ## [1.0.0] — 2026-12-27
 
 Eerste stabiele release van game-protection-kit.
